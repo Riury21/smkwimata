@@ -17,10 +17,12 @@
     <header>
       <nav class="navbar">
         <div class="logo">
-          <img src="logo.png" alt="Logo SMK Widya Mandala" />
-          <div>
-            <h2>SMK Widya Mandala</h2>
-            <span>Tambak - Banyumas</span>
+          <div class="logo-main">
+            <img src="logo.png" alt="Logo SMK Widya Mandala" />
+            <div>
+              <h2>SMK Widya Mandala</h2>
+              <span>Tambak - Banyumas</span>
+            </div>
           </div>
         </div>
 
@@ -36,6 +38,14 @@
     </header>
 
     <!-- HERO -->
+    <div class="section-logo-row">
+      <div class="profile-logo">
+        <img src="kurikulum.png" alt="Logo Kurikulum" />
+      </div>
+      <div class="profile-logo">
+        <img src="smkhebat.png" alt="Logo SMK Hebat" />
+      </div>
+    </div>
     <section class="hero">
       <div class="hero-content">
         <span class="badge">Sekolah Kejuruan Unggulan</span>
@@ -49,16 +59,37 @@
         </p>
 
         <div class="hero-btn">
-          <a href="#" class="btn-primary">Daftar Sekarang</a>
+          <a
+            href="https://wa.me/6285725638437"
+            class="btn-primary"
+            target="_blank"
+            >Daftar Sekarang</a
+          >
           <a href="#tentang" class="btn-secondary">Lihat Profil</a>
         </div>
       </div>
-
       <div class="hero-image">
         <img
           src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f"
           alt=""
         />
+      </div>
+
+      <div class="hero-waves" aria-hidden="true">
+        <svg class="wave-svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+          <path
+            class="wave wave1"
+            d="M0,40 C150,80 350,0 600,40 C850,80 1050,20 1200,40 L1200,120 L0,120 Z"
+          ></path>
+          <path
+            class="wave wave2"
+            d="M0,50 C200,20 400,100 600,50 C800,0 1000,80 1200,50 L1200,120 L0,120 Z"
+          ></path>
+          <path
+            class="wave wave3"
+            d="M0,60 C180,100 420,20 600,60 C780,100 1020,40 1200,60 L1200,120 L0,120 Z"
+          ></path>
+        </svg>
       </div>
     </section>
 
@@ -74,6 +105,23 @@
         nyaman dan tenaga pendidik profesional, sekolah berkomitmen menghasilkan
         lulusan yang siap kerja, siap kuliah, dan siap berwirausaha.
       </p>
+
+      <div class="visi-misi">
+        <div class="box">
+          <h3>Visi</h3>
+          <p>SMK berbasis IPTEK dan IMTAK</p>
+        </div>
+
+        <div class="box">
+          <h3>Misi</h3>
+          <ol>
+            <li>Wawasan pendidikan utuh, profesional dan kekeluargaan</li>
+            <li>Ibadah sebagai landasan pada setiap kinerjanya</li>
+            <li>Mulia dalam akhlak, kompeten, nasionalis dan global.</li>
+            <li>Amanah, santun, kompetitif dan sinergis</li>
+          </ol>
+        </div>
+      </div>
     </section>
 
     <!-- JURUSAN -->
@@ -166,6 +214,27 @@
       </p>
     </section>
 
+    <!-- LOKASI -->
+    <section id="lokasi" class="section bg-light">
+      <div class="section-title">
+        <h2>Lokasi SMK Widya Mandala Tambak</h2>
+      </div>
+
+      <div class="map-container">
+        <iframe
+          class="map-iframe"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3523.238175667895!2d109.42841069738412!3d-7.6074589101001475!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e654926734728d5%3A0xfb8565859670bef9!2sSMK%20Widya%20Mandala%20Tambak!5e0!3m2!1sid!2sid!4v1780361486236!5m2!1sid!2sid"
+          width="600"
+          height="450"
+          style="border: 0"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        >
+        </iframe>
+      </div>
+    </section>
+
     <!-- CTA -->
     <section id="ppdb" class="cta">
       <h2>Penerimaan Peserta Didik Baru</h2>
@@ -175,8 +244,30 @@
         terbaikmu.
       </p>
 
-      <a href="#" class="btn-primary">Daftar PPDB</a>
+      <a href="https://wa.me/6285725638437" class="btn-primary">Daftar PPDB</a>
     </section>
+
+    <!-- MODAL PPDB -->
+    <div id="ppdb-modal" class="modal" aria-hidden="true">
+      <div
+        class="modal-content"
+        role="dialog"
+        aria-labelledby="ppdb-modal-title"
+        aria-describedby="ppdb-modal-desc"
+      >
+        <button class="modal-close" aria-label="Tutup popup">×</button>
+        <span class="badge">PPDB 2026</span>
+        <h2 id="ppdb-modal-title">PPDB SMK Widya Mandala</h2>
+        <p id="ppdb-modal-desc">
+          Daftar sekarang untuk meraih tempat di SMK Widya Mandala Tambak.
+          Jangan lewatkan kesempatan terbaik untuk bergabung di lingkungan
+          belajar yang kreatif dan siap kerja.
+        </p>
+        <div class="modal-actions">
+          <a href="#ppdb" class="btn-primary">Lihat PPDB</a>
+        </div>
+      </div>
+    </div>
 
     <!-- FOOTER -->
     <footer>
@@ -186,5 +277,55 @@
 
       <p>© 2026 SMK Widya Mandala Tambak. All Rights Reserved.</p>
     </footer>
+
+    <button id="scroll-top" aria-label="Scroll ke atas">↑</button>
+
+    <script>
+      const modal = document.getElementById("ppdb-modal");
+      const closeButtons = document.querySelectorAll(".modal-close");
+
+      function openModal() {
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+
+      closeButtons.forEach((button) =>
+        button.addEventListener("click", closeModal),
+      );
+
+      const ppdbLink = document.querySelector('.modal-actions a[href="#ppdb"]');
+      if (ppdbLink) {
+        ppdbLink.addEventListener("click", closeModal);
+      }
+
+      window.addEventListener("click", (event) => {
+        if (event.target === modal) {
+          closeModal();
+        }
+      });
+
+      const scrollTopButton = document.getElementById("scroll-top");
+
+      scrollTopButton.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 300) {
+          scrollTopButton.classList.add("visible");
+        } else {
+          scrollTopButton.classList.remove("visible");
+        }
+      });
+
+      window.addEventListener("DOMContentLoaded", openModal);
+    </script>
   </body>
 </html>
