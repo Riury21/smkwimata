@@ -5,6 +5,14 @@
   font-family: "Poppins", sans-serif;
 }
 
+:root {
+  --green-900: #0d6b36; /* primary */
+  --green-300: #a7e89a; /* light */
+  --yellow-400: #ffd54a; /* accent */
+  --white: #ffffff;
+  --muted: #f4f7f3;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -12,6 +20,31 @@ html {
 body {
   background: #fff;
   color: #333;
+}
+
+.brand-logos-inline {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.logo-main {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+}
+
+.brand-logo img {
+  max-height: 100%;
+  width: auto;
+  display: block;
 }
 
 .navbar {
@@ -33,11 +66,39 @@ body {
 }
 
 .logo img {
-  width: 60px;
+  max-height: 100px;
+  width: auto;
 }
 
 .logo h2 {
   color: #0d6b36;
+  font-size: 20px;
+  line-height: 1.1;
+}
+
+.section-logo-row {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 8% 10px;
+  background: var(--muted);
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+
+.profile-logo {
+  height: 56px;
+  min-width: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-logo img {
+  max-height: 56px;
+  width: auto;
+  display: block;
 }
 
 .menu {
@@ -59,6 +120,12 @@ body {
   justify-content: center;
   padding: 50px 8%;
   gap: 50px;
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(167, 232, 154, 0.06),
+    rgba(255, 213, 74, 0.03)
+  );
 }
 
 .hero-content {
@@ -74,9 +141,63 @@ body {
   border-radius: 20px;
 }
 
+.hero-waves {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -120px;
+  height: 80%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.hero .hero-content,
+.hero .hero-image {
+  position: relative;
+  z-index: 2;
+}
+
+.wave-svg {
+  display: block;
+  width: 200%;
+  height: 280px;
+  transform: translate3d(-25%, 40px, 0);
+}
+.wave {
+  transform-origin: center;
+}
+.wave.wave1 {
+  fill: var(--green-300);
+  opacity: 0.55;
+  animation: waveMove 8s linear infinite;
+}
+.wave.wave2 {
+  fill: var(--green-900);
+  opacity: 0.45;
+  animation: waveMove 10s linear infinite reverse;
+}
+.wave.wave3 {
+  fill: var(--yellow-400);
+  opacity: 0.25;
+  animation: waveMove 12s linear infinite;
+}
+
+@keyframes waveMove {
+  0% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-10%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
 .badge {
-  background: #0d6b36;
-  color: white;
+  background: var(--green-900);
+  color: var(--white);
   padding: 8px 16px;
   border-radius: 50px;
 }
@@ -98,19 +219,34 @@ body {
 }
 
 .btn-primary {
-  background: #0d6b36;
-  color: white;
+  background: linear-gradient(135deg, var(--green-900), var(--green-300));
+  color: var(--white);
   padding: 14px 30px;
   text-decoration: none;
   border-radius: 10px;
 }
 
 .btn-secondary {
-  border: 2px solid #0d6b36;
-  color: #0d6b36;
+  border: 2px solid var(--green-900);
+  color: var(--green-900);
   padding: 14px 30px;
   text-decoration: none;
   border-radius: 10px;
+}
+
+.btn-primary,
+.btn-secondary {
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
+}
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(13, 107, 54, 0.12);
+}
+.btn-secondary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(13, 107, 54, 0.06);
 }
 
 .section {
@@ -135,6 +271,47 @@ body {
   text-align: center;
   max-width: 900px;
   margin: auto;
+  line-height: 1.8;
+}
+
+/* Rata kanan-kiri untuk teks konten utama */
+.section p,
+.card p,
+.hero p,
+.visi-misi .box p,
+.visi-misi .box ol,
+footer p {
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.visi-misi {
+  max-width: 1000px;
+  margin: 30px auto 0;
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.visi-misi .box {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  flex: 1;
+  min-width: 260px;
+}
+
+.visi-misi h3 {
+  color: #0d6b36;
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+
+.visi-misi ol {
+  padding-left: 18px;
   line-height: 1.8;
 }
 
@@ -184,6 +361,109 @@ footer {
   padding: 40px;
 }
 
+#scroll-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background: #0d6b36;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+  z-index: 1500;
+}
+
+#scroll-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+#scroll-top:hover {
+  background: #095425;
+}
+
+.map-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.map-iframe {
+  width: 100%;
+  height: 450px;
+  border: 0;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.65);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s ease;
+  z-index: 2000;
+}
+
+.modal.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  background: #fff;
+  border-radius: 24px;
+  padding: 40px 35px;
+  width: min(520px, calc(100% - 40px));
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+  position: relative;
+}
+
+.modal-content h2 {
+  margin: 20px 0 15px;
+  color: #0d6b36;
+}
+
+.modal-content p {
+  line-height: 1.8;
+  margin-bottom: 30px;
+  color: #444;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.modal-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  color: #333;
+  cursor: pointer;
+}
+
 @media (max-width: 768px) {
   .navbar {
     flex-direction: column;
@@ -206,5 +486,32 @@ footer {
 
   .hero-btn {
     justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-waves {
+    bottom: -220px;
+    height: 90%;
+  }
+  .wave-svg {
+    height: 240px;
+    transform: translate3d(-25%, 60px, 0);
+  }
+
+  .section-logo-row {
+    justify-content: center;
+    padding: 12px 6% 10px;
+    gap: 10px;
+  }
+
+  .profile-logo {
+    height: 34px;
+    min-width: 72px;
+  }
+
+  .profile-logo img {
+    max-height: 34px;
+    max-width: 90px;
   }
 }
